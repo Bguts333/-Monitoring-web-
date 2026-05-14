@@ -1,0 +1,209 @@
+﻿<script language="JavaScript" src="/NmConsole/Core/AspForms/MozXmlDom.js"></script>
+<script language="javascript" src="/NmConsole/Core/AspForms/AspForms.js"></script>
+<script language="javascript" src="/NmConsole/Core/Ajax/Prototype.js"></script>
+<script language="javascript" src="/NmConsole/$Js/Core/jquery/js/jquery-1.4.2.min.js"></script>
+<script>
+// assign the $ back to prototype
+jQuery.noConflict();
+(function ($) {
+	$(function () {
+		if ($.browser.msie) {
+			$('html').addClass("msie");
+		} else if ($.browser.mozilla) {
+			$('html').addClass("mozilla");
+		} else if ($.browser.safari) {
+			$('html').addClass("safari");
+		} else if ($.browser.opera) {
+			$('html').addClass("opera");
+		}
+	});
+})(jQuery);
+
+// as of jQuery 1.4.2 the MozXmlDom.js conflicts with jQuery so override this on aspforms pages
+jQuery.ajaxSetup({
+	xhr: function () {
+		try {
+			return new window.XMLHttpRequest();
+		} catch(e) {
+			return new window.ActiveXObject("Microsoft.XMLHTTP");	
+		}	
+	}
+});
+</script>
+<script language="javascript" src="/NmConsole/Core/Ajax/Ajax.js"></script>
+<script language="javascript" src="/NmConsole/Core/Ajax/json.js"></script>
+<script language="javascript"> 
+if('function' != typeof JsGetCurrentFormName) 
+{ 
+	JsGetCurrentFormName=function() 
+	{ 
+		return "BrowserCheck"; 
+	} 
+} 
+</script> 
+
+<link rel="stylesheet" href="/NmConsole/Core/AspForms/AspForms.css" type="text/css">
+
+<script>
+function MainMenu(){}
+MainMenu.t_sLoggedInAs = "Logged in as:";
+MainMenu.t_sLogOut = "Log out";
+MainMenu.t_sHome = "Home";
+MainMenu.t_sDevices = "Devices";
+MainMenu.t_sReports = "Reports";
+MainMenu.t_sAlertCenter = "Alert Center";
+MainMenu.t_sNetflow = "Flow Monitor";
+MainMenu.t_sHelpDesk = "Help";
+
+MainMenu.t_sConfigure = "Configure";
+MainMenu.t_sDevices = "Devices";
+MainMenu.t_sReports = "Reports";
+MainMenu.t_sTools = "Tools";
+MainMenu.t_sHelp = "Help";
+
+MainMenu.t_sPerformanceMonitorLibrary = "Performance Monitor Library...";
+MainMenu.t_sActiveMonitorLibrary = "Active Monitor Library...";
+MainMenu.t_sPassiveMonitorLibrary = "Passive Monitor Library...";
+MainMenu.t_sActionLibrary = "Action Library...";
+MainMenu.t_sActionPolicies = "Action Policies...";
+MainMenu.t_sCredentialsLibrary = "Credentials Library...";
+MainMenu.t_sRecuringActions = "Recurring Actions...";
+MainMenu.t_sWCTaskScriptLibrary = "WhatsConfigured Task Script Library...";
+MainMenu.t_sWCScheduledTaskLibrary = "WhatsConfigured Task Library...";
+MainMenu.t_sWCArchiveSearch = "WhatsConfigured Archive Search...";
+MainMenu.t_sWCPolicyLibrary = "WhatsConfigured Policy Library...";
+
+MainMenu.t_sManageWebServer = "Manage Web Server...";
+MainMenu.t_sRecurringReports = "Scheduled Reports...";
+MainMenu.t_sManageUsers = "Manage Users...";
+MainMenu.t_sManageSNMPMIBs = "SNMP MIB Manager...";
+MainMenu.t_sManageWorkspaceViews = "Manage Workspace Views...";
+MainMenu.t_sConfigureRemoteServers = "Configure Remote Sites..."; 
+MainMenu.t_sLdapCredentials = "LDAP Credentials..."; 
+MainMenu.t_sIpSecurity = "IP Security...";
+MainMenu.t_sTranslation = "Translation..."; 
+MainMenu.t_sEmailSettings = "Email Settings..."; 
+MainMenu.t_sPreferences = "Preferences..."; 
+
+MainMenu.t_sHomeDeviceGroup = "Home Device Group"; 
+MainMenu.t_sDiscoveryConsole = "Discovery Console...";
+MainMenu.t_sRoleSettings = "Device Role Settings...";
+MainMenu.t_sNewDevice = "New Device..."; 
+MainMenu.t_sFindDevice = "Find Device...";
+MainMenu.t_sWebAlarms = "Web Alarms..."; 
+
+MainMenu.t_sPing = "Ping"; 
+MainMenu.t_sTraceroute = "Traceroute"; 
+MainMenu.t_sLookup = "Lookup"; 
+MainMenu.t_sMacAddress = "MAC Address"; 
+MainMenu.t_sDiagnostic = "Diagnostic";
+MainMenu.t_sMibWalker = "SNMP MIB Walker";
+MainMenu.t_sMibExplorer = "SNMP MIB File Explorer";
+MainMenu.t_sWmiWalker = "WMI Walker";
+MainMenu.t_sWebPerfMon = "Web Performance Monitor";
+MainMenu.t_sWebTaskMgr = "Web Task Manager";
+MainMenu.t_sBandwidth = "Host Search...";
+
+MainMenu.t_sProActiveAlertLibrary = "Threshold Library...";
+MainMenu.t_sAlertCenterSources = "Alert Center Sources...";
+MainMenu.t_sAlertCenterNotificationPolicies = "Notification Policies...";
+MainMenu.t_sAlertCenterNotificationLibrary = "Notification Library...";
+MainMenu.t_sAlertCenterDataExportSettings = "Data Export Settings...";
+MainMenu.t_sAlertCenterGlobalSmtpSettings = "SMTP Settings...";
+MainMenu.t_sAlertCenterRecordMaintenance = "Record Maintenance...";
+MainMenu.t_sAlertCenterGlobalSmsSettings = "Global SMS Settings...";
+MainMenu.t_sAlertCenterShortMessage = "SMS Notification Message Settings...";
+MainMenu.t_sAlertCenterLongMessage = "Email Notification Message Settings...";
+MainMenu.t_sAlertCenterAllReports = "All Reports...";
+MainMenu.t_sAlertCenterResolvedItems = "Items Report...";
+MainMenu.t_sAlertCenterLogReport = "Log Report...";
+MainMenu.t_sAlertCenterRunningNotifications = "Running Notification Policies...";
+
+MainMenu.t_sNetflowSettings = "Settings..."; 
+MainMenu.t_sNetflowSources = "Sources...";
+MainMenu.t_sNetflowApplications = "Applications...";
+MainMenu.t_sNetflowGroups = "Groups...";
+MainMenu.t_sNetflowTypesOfService = "Types of Service..."; 
+MainMenu.t_sNetflowUnmonitoredPorts = "Unclassified Traffic..."; 
+MainMenu.t_sNetflowHostSearch = "Search..."; 
+MainMenu.t_sNetflowDataExportSettings = "Data Export Settings...";
+MainMenu.t_sNetflowDBMaintenance = "Database Maintenance...";
+MainMenu.t_sNetflowSourceConfig = "NetFlow Device Configuration...";
+
+MainMenu.t_sHelpForThisWindow = "Help for this Window"; 
+MainMenu.t_sHelpTopics = "Help Topics..."; 
+MainMenu.t_sGettingStartedGuide = "Online Help"; 
+MainMenu.t_sAboutWhatsUp = "About WhatsUp";
+
+MainMenu.t_sPopupFailedMessage = "The requested window failed to open.\nIf you have a pop-up blocker, you will need to disable it in order to complete your request.";
+MainMenu.t_sConfigureWorkspace = "Configure...";
+MainMenu.t_sClose = "Close";
+MainMenu.t_sMenuEmpty = "(empty)";
+
+// add the netflow menu
+MainMenu.sNetflowReports = "[]";
+// add the alert center
+MainMenu.sAlertCenterReports = "[{\"m_sUrl\":\"/NmConsole/AlertCenter/Reports/Full/RunningNotifications/RunningNotifications.asp\",\"m_sName\":\"Running Notification Policies\",\"m_sDescription\":\"A list of currently active Alert Center Notification Policies.\",\"m_sIconFileName\":\"/NmConsole/AlertCenter/Configuration/DlgAlertCenterNotificationPolicies/DlgAlertCenterNotificationLibrary/NotificationPlugins/C6CF407A-6882-4E1A-81BB-9CB06177BFA1/images/icn-24.png\",\"m_nReportType\":1800},{\"m_sUrl\":\"/NmConsole/AlertCenter/Reports/Full/ResolvedItems/ResolvedItems.asp\",\"m_sName\":\"Items Report\",\"m_sDescription\":\"A detailed look at items generated by Alert Center thresholds.\",\"m_sIconFileName\":\"/NmConsole/AlertCenter/Framework/images/resolved-items.png\",\"m_nReportType\":1800},{\"m_sUrl\":\"/NmConsole/AlertCenter/Reports/Full/ErrorLog/ErrorLog.asp\",\"m_sName\":\"Log Report\",\"m_sDescription\":\"A record of messages generated by the Alert Center.\",\"m_sIconFileName\":\"/NmConsole/AlertCenter/Framework/images/alert_center_log.png\",\"m_nReportType\":1800}]";
+</script>
+
+	<script>
+	var g_nEnabledFeatureMask = "15327";
+	var g_oFeatures = {"None":0,"WUGDstClientEnabled":1,"WUGDstServerEnabled":2,"WUGSSGEnabled":4,"WUGAlertCenterEnabled":8,"WUGNetflowEnabled":16,"WUGDashboardEnabled":32,"WUGSQLMonEnabled":64,"WUGExchangeMonEnabled":128,"WUGWMIMonEnabled":256,"WUGEmailMonEnabled":512,"WUGVOIPMonEnabled":1024,"WUGWhatsConnectedEnabled":2048,"WUGWhatsConfiguredEnabled":4096,"WUGWhatsVirtualEnabled":8192};
+	</script>
+	<script language="javascript" src="/NmConsole/CoreNm/Framework/License.js"></script>
+	
+<script language="JavaScript" src="/NmConsole/CoreNm/Framework/help.js"></script>
+<form 	method="POST" 	action="BrowserCheck.asp" 	name="BrowserCheck" 	id="BrowserCheck" >
+
+<title>WhatsUp Gold</title>
+<style>
+body{background:url(none);}
+</style>
+
+<div id="oUserDialogDiv" align="center" style="width:100%; padding-top:68px;">
+<table cellpadding="0" cellspacing="0" border="0" width="700px" height="450px" style="text-align:center; background: url(/NmConsole/CoreNm/User/images/LoginScreen.png) no-repeat;">
+	<tr>
+		<td align="center" style="padding:0px 0px 90px 0px;">
+		
+			
+			<table cellspacing="0" border="0" align="center" style="width:600px; border:1px solid #CDD4C5; background:url(/NmConsole/CoreNm/User/images/DialogBack.png);">
+				<tr>
+					<td colspan="2" style=" border-bottom:1px solid #EEEEEE; padding:0px;background-color:#D9DFDA;">
+						&nbsp;
+					</td>
+				</tr>
+				<tr>
+					<td colspan="2" class="Aspf-Font" style="padding:15px 30px 5px 30px;font-size:18px;color:darkred;border-top:2px solid #CDD4C5;">
+					Unsupported Browser
+					</td>
+				</tr>
+				<tr>
+					<td style="padding:5px 30px 20px 30px;">
+					Your request could not be served because your browser is not supported. WhatsUp Gold supports Internet Explorer versions 6 or later, and Firefox versions 1.5 or later.<br><br><a href="http://localhost/NmConsole/Help/1033/Browser_Check.htm" target="_blank">Learn more</a><br><br><a href="/NmConsole/CoreNm/User/BrowserCheck/BrowserCheck.asp?bProceed=1">Proceed Anyway</a> | <a href="/NmConsole/Mobile/">Use the Mobile Interface</a>				
+					</td>
+				</tr>				
+			</table>
+			
+
+		</td>
+	</tr>
+</table>
+</div>
+<input type="hidden" name="__EVENTTYPE" value="" />
+<input type="hidden" name="__EVENTTARGET" value="" />
+<input type="hidden" name="__EVENTARGUMENT" value="" />
+<input type="hidden" name="BrowserCheck.VISITEDFORM" value="visited" />
+<input type="hidden" name="__SOURCEFORM" value="BrowserCheck" />
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="%3cViewState%3e%3coElement%20sName=%22BrowserCheck.sTitleLogOut%22%20sValue=%22%20Log%20out%20of%20WhatsUp%20%22/%3e%3coElement%20sName=%22BrowserCheck.sTitleWebUser%22%20sValue=%22%251:%20Do%20you%20need%20to%20make%20changes%20to%20your%20user%20account%3f%22/%3e%3c/ViewState%3e
+
+" />
+<input type="hidden" name="__FORMID" value="{EA9A931C-C091-4858-A1EE-B129FD0290F9}" />
+</form>
+<script>
+	function OnServerKeyHandler(event,oKeyHandlerData) 
+	{ 
+		JsDoPostBack('KeyDown',String(oKeyHandlerData.m_nOptionalAsciiCode),oKeyHandlerData.m_nOptionalKeyModifierMask); 
+		return true; 
+	} 
+JsSetFormFocus(); 
+</script> 
